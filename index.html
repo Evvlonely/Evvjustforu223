@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plowppy Doll - Company Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #fff;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(to right, #ffd6e8, #fff);
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background-color: #fff;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 4px solid #ffb6d5;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    header h1 {
+      font-size: 36px;
+      color: #ff69b4;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background-color: #fff;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #ff69b4;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    section h2 {
+      text-align: center;
+      color: #ff69b4;
+      margin-bottom: 30px;
+    }
+
+    .about p {
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .portfolio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .portfolio-item {
+      background-color: #ffe6f0;
+      padding: 15px;
+      border-radius: 15px;
+      text-align: center;
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .business-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .business-item {
+      background-color: #ffe6f0;
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    .feedback-form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .feedback-form input, .feedback-form textarea {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ffb6d5;
+    }
+
+    .feedback-form button {
+      padding: 10px;
+      background-color: #ff69b4;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .feedback-form button:hover {
+      background-color: #ff4fa0;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    footer {
+      background-color: #ffd6e8;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cover / Header -->
+  <header id="home">
+        <div class="logo">
+      <!-- Upload logo perusahaan -->
+      <img id="logoPreview" src="https://via.placeholder.com/150" alt="Logo Plowppy Doll">
+    </div>
+    <div style="text-align:center; margin-top:15px;">
+      <input type="file" id="uploadLogo" accept="image/*">
+    </div>
+
+    <script>
+      const logoInput = document.getElementById('uploadLogo');
+      const logoPreview = document.getElementById('logoPreview');
+
+      logoInput.addEventListener('change', function () {
+        const file = this.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            logoPreview.src = e.target.result;
+          }
+          reader.readAsDataURL(file);
+        }
+      });
+    </script>
+    <h1>Plowppy Doll</h1>
+    <p> Being cute with Plowppy Doll </p>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#about">About Us</a>
+    <a href="#portfolio">Portofolio</a>
+    <a href="#business">Bidang Usaha</a>
+    <a href="#feedback">Kritik & Saran</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- About Us -->
+  <section id="about" class="about">
+    <h2>About Us</h2>
+    <p>
+      perusahaan plowppy doll adalah tempat dimana kamu bisa menemukan hal hal yang lucu dan menggemaskn karena di sini kita menghadirkan produk produk yang berupa boneka dan aksesoris lucuu lainnya dengan tema yang dominan ke pink dan putih dan warna warna cerah lainnya
+      kami memberikan pelayanan terbaik dan ramah untuk setiap pelanggann kami   
+    </p>
+  </section>
+
+    <!-- Portfolio -->
+  <section id="portfolio">
+    <h2>Portofolio</h2>
+    <p style="text-align:center; margin-bottom:20px;"></p>
+
+    <div style="text-align:center; margin-bottom:20px;">
+      <input type="file" id="uploadPortfolio" accept="image/*" multiple>
+    </div>
+
+    <div class="portfolio" id="portfolioGallery">
+      <!-- Foto yang diunggah akan muncul di sini -->
+    </div>
+  </section>
+
+  <script>
+    const uploadInput = document.getElementById('uploadPortfolio');
+    const gallery = document.getElementById('portfolioGallery');
+
+    uploadInput.addEventListener('change', function () {
+      const files = this.files;
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+          const div = document.createElement('div');
+          div.classList.add('portfolio-item');
+
+          const img = document.createElement('img');
+          img.src = e.target.result;
+
+          const caption = document.createElement('p');
+          caption.textContent = 'Foto Portofolio';
+
+          div.appendChild(img);
+          div.appendChild(caption);
+          gallery.appendChild(div);
+        }
+
+        reader.readAsDataURL(file);
+      }
+    });
+  </script>
+
+  <!-- Business Fields -->
+
+  <section id="business">
+    <h2>Bidang Usaha</h2>
+    <div class="business-list">
+      <div class="business-item">
+        <h3>Produksi Boneka Custom</h3>
+        <p>Melayani pembuatan boneka sesuai karakter dan permintaan pelanggan.</p>
+      </div>
+      <div class="business-item">
+        <h3>Merchandise Plush</h3>
+        <p>Menjual gantungan kunci, bantal plush, dan produk lucu lainnya.</p>
+      </div>
+      <div class="business-item">
+        <h3>Souvenir Acara</h3>
+        <p>Menyediakan souvenir boneka untuk ulang tahun, pernikahan, dan event.</p>
+      </div>
+      <div class="business-item">
+        <h3>Desain Karakter</h3>
+        <p>Melayani jasa desain karakter lucu untuk brand dan komunitas.</p>
+      </div>
+      <div class="business-item">
+        <h3>Penjualan Online</h3>
+        <p>Distribusi produk melalui website dan media sosial resmi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feedback -->
+  <section id="feedback">
+    <h2>Kritik & Saran Pelanggan</h2>
+    <form class="feedback-form">
+      <input type="text" placeholder="Nama Anda" required>
+      <input type="email" placeholder="Email Anda" required>
+      <textarea rows="5" placeholder="Tulis kritik dan saran Anda" required></textarea>
+      <button type="submit">Kirim</button>
+    </form>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>Email: plowppydoll@email.com</p>
+    <p>WhatsApp: 08xxxxxxxxxx</p>
+    <p>Instagram: @plowppydoll</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Plowppy Doll. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
